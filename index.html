@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamish Bamford — Depth, Sound, Systems</title>
+  <meta name="description" content="Depth, Sound, and Systems — built around one standard. The personal practice and infrastructure of Hamish Bamford.">
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Baseline Variables & Theme definition - Bold Typography Theme */
+    :root {
+      --bg-main: #08090a;
+      --bg-card: #0d0e10;
+      --bg-card-hover: rgba(255, 255, 255, 0.02);
+      --bg-modal: #0d0e10;
+      
+      --accent: #f2c53d;
+      --accent-hover: #ffd84d;
+      
+      --border-muted: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --border-accent: rgba(242, 197, 61, 0.25);
+      
+      --text-primary: #e4e4e7;
+      --text-secondary: rgba(255, 255, 255, 0.6);
+      --text-muted: rgba(255, 255, 255, 0.3);
+      
+      --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-mono: 'Courier New', Courier, monospace;
+      
+      --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-med: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reset Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Selection highlight */
+    ::selection {
+      background-color: var(--accent);
+      color: #000000;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .font-sans { font-family: var(--font-sans); }
+    .font-display { font-family: var(--font-display); }
+    .font-mono { font-family: var(--font-mono); }
+    
+    .text-accent { color: var(--accent); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Layout Separators */
+    .divider {
+      height: 1px;
+      width: 100%;
+      background-color: var(--border-muted);
+      border: none;
+    }
+
+    /* Primary Navigation Bar styling */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      transition: background-color var(--transition-med), backdrop-filter var(--transition-med);
+      background-color: rgba(8, 9, 10, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: opacity var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo:hover {
+      opacity: 0.85;
+    }
+
+    .logo-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--accent);
+    }
+
+    /* Active indicator */
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    /* Buttons Styling */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 8px 16px;
+      border-radius: 0px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      outline: none;
+    }
+
+    /* Accent Outlined CTA */
+    .btn-outline-accent {
+      background-color: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-outline-accent:hover {
+      border-color: var(--accent-hover);
+      color: var(--accent-hover);
+      background-color: rgba(242, 197, 61, 0.05);
+    }
+
+    /* Large Button styling */
+    .btn-lg {
+      padding: 12px 24px;
+      font-size: 13px;
+    }
+
+    /* Muted Outlined button */
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border-muted);
+      color: var(--text-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Header action CTA */
+    .btn-nav {
+      font-size: 12px;
+    }
+
+    /* Mobile Hamburger Menu */
+    .menu-button {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      z-index: 60;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 20px;
+      height: 1.5px;
+      background-color: var(--text-primary);
+      margin: 5px 0;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    /* Hero Section styling */
+    .hero {
+      padding-top: 130px;
+      padding-bottom: 90px;
+      position: relative;
+      background: radial-gradient(circle at 50% 30%, rgba(20, 21, 24, 0.25) 0%, rgba(8, 9, 10, 0) 75%);
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 900px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-muted);
+      border-radius: 9999px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+    }
+
+    .hero-badge span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 480px;
+      margin: 0 0 48px 0;
+      line-height: 1.5;
+    }
+
+    /* Pillars Overview Grid Row */
+    .pillars-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      background-color: transparent;
+      margin-bottom: 100px;
+    }
+
+    .pillar-col {
+      padding: 0;
+      position: relative;
+    }
+
+    .pillar-col-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar-col-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .pillar-col-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.4;
+    }
+
+    /* Numbered Deep Dive Sections */
+    .section-dive {
+      padding: 100px 0;
+      border-top: 1px solid var(--border-muted);
+    }
+
+    .dive-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .dive-content {
+      grid-column: span 5;
+    }
+
+    .dive-visual {
+      grid-column: span 7;
+    }
+
+    /* Alternating layouts classes */
+    .dive-grid.reverse .dive-content {
+      grid-column: 8 / span 5;
+    }
+
+    .dive-grid.reverse .dive-visual {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+    }
+
+    .dive-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.3);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .dive-title {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .dive-p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .dive-bullets {
+      margin-bottom: 24px;
+      list-style-type: none;
+    }
+
+    .dive-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .dive-bullets li svg {
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Fine Bordered Mockup Panels styling */
+    .visual-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 0px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition-med), background-color var(--transition-med);
+    }
+
+    .visual-card:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Monospace Card Accents / Diagnostics */
+    .card-meta-top {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .card-meta-bottom {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* Pull-Quote Statement Layout */
+    .statement-section {
+      padding: 100px 0;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-muted);
+      border-bottom: 1px solid var(--border-muted);
+      position: relative;
+    }
+
+    .statement-container {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+    }
+
+    .statement-section .decor-quotes {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(242, 197, 61, 0.03);
+      position: absolute;
+      top: -3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .statement-text {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .statement-author {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Recent Grid Cards */
+    .grid-section {
+      padding: 100px 0;
+    }
+
+    .section-header-compact {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border-muted);
+      padding-bottom: 24px;
+    }
+
+    .compact-header-info {
+      max-width: 450px;
+    }
+
+    .grid-subtitle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .grid-title-text {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border-muted);
+      border-left: 1px solid var(--border-muted);
+    }
+
+    .grid-card {
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-muted);
+      border-bottom: 1px solid var(--border-muted);
+      border-top: none;
+      border-left: none;
+      border-radius: 0px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      min-height: 180px;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .grid-card:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .grid-card-date {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .grid-card-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 8px 0;
+      line-height: 1.3;
+      transition: color var(--transition-fast);
+    }
+
+    .grid-card:hover .grid-card-title {
+      color: var(--accent-hover);
+    }
+
+    .grid-card-body {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.4;
+      flex-grow: 1;
+      margin-bottom: 16px;
+    }
+
+    .grid-card-link {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap var(--transition-fast);
+    }
+
+    .grid-card:hover .grid-card-link {
+      gap: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* Final CTA Band section */
+    .cta-band {
+      border-top: 1px solid var(--border-muted);
+      padding: 100px 0;
+      text-align: center;
+      background: radial-gradient(circle at 50% 100%, rgba(242, 197, 61, 0.02) 0%, rgba(8, 9, 10, 0) 70%);
+    }
+
+    .cta-band h2 {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 16px;
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      margin-bottom: 32px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .cta-secondary-link {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .cta-secondary-link:hover {
+      color: var(--accent);
+    }
+
+    /* Footer styling */
+    footer {
+      border-top: 1px solid var(--border-muted);
+      padding: 80px 0 0 0;
+      background-color: var(--bg-main);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+      max-width: 250px;
+      line-height: 1.5;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style-type: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      font-size: 12px;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Footer strip styling to mimic theme: height: 48px, background #08090a, border-top 1px solid rgba(255,255,255,0.08) */
+    .footer-bottom {
+      height: 48px;
+      border-top: 1px solid var(--border-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, 0.3);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(4, 5, 6, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-med);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background-color: var(--bg-modal);
+      border: 1px solid var(--border-accent);
+      border-radius: 0px;
+      width: 100%;
+      max-width: 680px;
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: transform var(--transition-med);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-muted);
+      padding: 1.25rem 2rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color var(--transition-fast);
+    }
+
+    .modal-close-btn:hover {
+      color: var(--accent-hover);
+    }
+
+    .modal-body-wrapper {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+    }
+
+    .modal-sidebar {
+      background-color: rgba(255, 255, 255, 0.01);
+      border-right: 1px solid var(--border-muted);
+      padding: 2rem;
+      font-size: 12px;
+    }
+
+    .modal-sidebar-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
+    .modal-concept-list {
+      list-style-type: none;
+      margin-bottom: 2rem;
+    }
+
+    .modal-concept-list li {
+      margin-bottom: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .modal-concept-list strong {
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .contact-spec-item {
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-spec-label {
+      color: rgba(255, 255, 255, 0.3);
+      font-family: var(--font-mono);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-spec-val {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .modal-form {
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-muted);
+      border-radius: 0px;
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .form-textarea {
+      resize: none;
+      min-height: 100px;
+    }
+
+    /* Clipboard Copy Action styling */
+    .copy-email-box {
+      margin-top: 1rem;
+      padding: 0.5rem 0.75rem;
+      background-color: rgba(8, 9, 10, 0.6);
+      border: 1px dashed var(--border-muted);
+      border-radius: 0px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      transition: all var(--transition-fast);
+    }
+
+    .copy-email-box:hover {
+      border-color: var(--accent);
+      background-color: rgba(242, 197, 61, 0.02);
+    }
+
+    .copy-email-box span {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .copy-btn-inner {
+      color: var(--accent);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Floating Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-radius: 0px;
+      padding: 1rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 200;
+      transform: translateY(100px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform var(--transition-med), opacity var(--transition-med);
+    }
+
+    .toast.active {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Animations for Visual Card elements (responsive micro-animations on hover) */
+    .visual-card:hover .rotator-gear {
+      transform: rotate(45deg);
+    }
+
+    .rotator-gear {
+      transform-origin: center;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .visual-card:hover .wave-pulse {
+      stroke: var(--accent-hover);
+      stroke-width: 1.5px;
+    }
+    
+    .wave-pulse {
+      transition: stroke var(--transition-med), stroke-width var(--transition-med);
+    }
+
+    .visual-card:hover .accent-glow {
+      filter: drop-shadow(0 0 8px rgba(242, 197, 61, 0.5));
+    }
+
+    /* Responsive Queries */
+    @media (max-width: 1024px) {
+      .hero h1 {
+        font-size: 56px;
+      }
+      .dive-grid {
+        gap: 32px;
+      }
+      .dive-visual {
+        grid-column: span 6;
+      }
+      .dive-content {
+        grid-column: span 6;
+      }
+      .dive-grid.reverse .dive-content {
+        grid-column: span 6;
+      }
+      .dive-grid.reverse .dive-visual {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: var(--bg-main);
+        justify-content: center;
+        gap: 2rem;
+        z-index: 55;
+        padding: 24px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links .btn-nav {
+        display: inline-flex;
+        width: 100%;
+        max-width: 250px;
+        font-size: 12px;
+        padding: 12px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .menu-button.active span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+      }
+      .menu-button.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-button.active span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+      }
+
+      .hero {
+        padding-top: 110px;
+        padding-bottom: 60px;
+      }
+
+      .hero h1 {
+        font-size: 44px;
+      }
+
+      .hero p {
+        font-size: 16px;
+        margin-bottom: 32px;
+      }
+
+      .pillars-row {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 60px;
+      }
+
+      .dive-grid, .dive-grid.reverse {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .dive-visual, .dive-content, .dive-grid.reverse .dive-visual, .dive-grid.reverse .dive-content {
+        width: 100%;
+        grid-column: auto;
+      }
+
+      .dive-title {
+        font-size: 32px;
+      }
+
+      .statement-text {
+        font-size: 32px;
+      }
+
+      .grid-container {
+        grid-template-columns: 1fr;
+        border-left: none;
+      }
+
+      .grid-card {
+        border-right: none;
+        border-left: none;
+      }
+
+      .section-header-compact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .modal-body-wrapper {
+        grid-template-columns: 1fr;
+      }
+      
+      .modal-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-muted);
+      }
+    }
+  </style>yle>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header id="header">
+    <div class="container">
+      <div class="nav-container">
+        <a href="#hero" class="logo" id="logo">
+          Hamish Bamford<span class="logo-dot"></span>
+        </a>
+        
+        <nav class="nav-links" id="navLinks">
+          <a href="#depth" class="nav-link">Depth</a>
+          <a href="#sound" class="nav-link">Sound</a>
+          <a href="#systems" class="nav-link">Systems</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact-hook" class="nav-link">Contact</a>
+          <button class="btn btn-outline-accent btn-nav" onclick="toggleModal(true)">Get in touch</button>
+        </nav>
+
+        <button class="menu-button" id="menuBtn" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-container">
+        <div class="hero-badge font-mono text-xs text-secondary">
+          <span></span> Hamish Bamford &bull; Creative Practice
+        </div>
+        <h1>Depth, Sound, and Systems — <span class="text-accent">built around one standard.</span></h1>
+        <p>A rigorous integration of physical space, high-fidelity acoustics, and cognitive machine networks to support creative preservation and execution.</p>
+        <div>
+          <button class="btn btn-outline-accent btn-lg" onclick="toggleModal(true)">Initiate Dialogue</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars Feature Grid Rows -->
+  <section class="container" style="position: relative; z-index: 5;">
+    <div class="pillars-row">
+      <!-- Pillar 1 -->
+      <div class="pillar-col">
+        <span class="pillar-col-label">FIG 0.1 / somatic</span>
+        <h3 class="pillar-col-title">Depth</h3>
+        <p class="pillar-col-desc">Environments built to quiet neural chatter and isolate somatic awareness, offering containers that connect raw physical presence with clear execution.</p>
+      </div>
+      <!-- Pillar 2 -->
+      <div class="pillar-col">
+        <span class="pillar-col-label">FIG 0.2 / acoustic</span>
+        <h3 class="pillar-col-title">Sound</h3>
+        <p class="pillar-col-desc">Immersive sound treatment, object-based multi-channel mixing, and responsive spatial arrangements that map audio along precise physical vectors.</p>
+      </div>
+      <!-- Pillar 3 -->
+      <div class="pillar-col">
+        <span class="pillar-col-label">FIG 0.3 / cognitive</span>
+        <h3 class="pillar-col-title">Systems</h3>
+        <p class="pillar-col-desc">Intelligent system modeling. Engineered local agents, interconnected memory layers, wikis, and systemic loops structured as an auxiliary Brain OS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbered Deep Dive 1.0: Depth -->
+  <section class="section-dive" id="depth">
+    <div class="container">
+      <div class="dive-grid">
+        <div class="dive-content">
+          <span class="dive-num">1.0 Depth</span>
+          <h2 class="dive-title">The Container Rules the Content</h2>
+          <p class="dive-p">High-fidelity production does not originate from fractured focus. We construct physical and digital isolation buffers designed to ground somatic attention. By aligning physical posturing, respiratory control, and silent containers, we reset neural baseline tension, allowing raw, highly cognitive ideas to form.</p>
+          <ul class="dive-bullets">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Somatic attention modeling & physiological feedback loops</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>VIRTUAL CHASSIS digital focus filters for deep workflow blocks</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Custom environment design and structural sensory treatment</span>
+            </li>
+          </ul>
+          <button class="btn btn-outline" onclick="toggleModal(true, 'Depth')">Explore Somatic Modeling</button>
+        </div>
+        <div class="dive-visual">
+          <div class="visual-card">
+            <!-- Diagnostics overlay -->
+            <div class="card-meta-top">
+              <span>SYS_REF: SOMATIC_CHAMBER_01</span>
+              <span>STATE: ACTIVE</span>
+            </div>
+            
+            <!-- Highly detailed hand-crafted SVG graphic representing somatic chamber -->
+            <svg class="accent-glow" width="100%" height="100%" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 240px;">
+              <g class="rotator-gear">
+                <!-- Concentric blueprint circles -->
+                <circle cx="225" cy="125" r="90" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="4 4" />
+                <circle cx="225" cy="125" r="75" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                <circle cx="225" cy="125" r="50" stroke="rgba(255,255,255,0.03)" stroke-dasharray="10 5" />
+                <circle cx="225" cy="125" r="30" stroke="var(--accent)" stroke-width="0.75" opacity="0.3" />
+                
+                <!-- Crosshairs lines -->
+                <line x1="225" y1="20" x2="225" y2="230" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="120" y1="125" x2="330" y2="125" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+              </g>
+              
+              <!-- Core focus bubble -->
+              <circle cx="225" cy="125" r="10" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="2" />
+              <circle class="wave-pulse" cx="225" cy="125" r="18" stroke="rgba(242, 197, 61, 0.4)" stroke-width="1" stroke-dasharray="2 3" />
+              
+              <!-- Technical axis labels -->
+              <text x="240" y="115" fill="var(--accent)" font-family="var(--font-mono)" font-size="9" letter-spacing="0.05em">FOCUS CORE</text>
+              <text x="240" y="128" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">HZ: 7.83 (ALPHA)</text>
+              <text x="240" y="140" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">SYS_AMPR_LOCK: OK</text>
+              
+              <!-- Sensor points vectors -->
+              <line x1="225" y1="125" x2="165" y2="65" stroke="var(--accent)" stroke-width="0.75" stroke-dasharray="3 3" opacity="0.5" />
+              <circle cx="165" cy="65" r="3" fill="#f3f4f6" />
+              <text x="145" y="55" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">S_01 [V-CHASSIS]</text>
+              
+              <line x1="225" y1="125" x2="300" y2="85" stroke="rgba(255,255,255,0.2)" stroke-width="0.75" opacity="0.7" />
+              <circle cx="300" cy="85" r="3" fill="var(--accent)" />
+              <text x="310" y="87" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">S_02 [soma_att]</text>
+            </svg>
+            
+            <div class="card-meta-bottom">
+              <span>LAT: 51.5074° N</span>
+              <span>GRID_LOCK: HIGH_SENSITIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbered Deep Dive 2.0: Sound -->
+  <section class="section-dive" id="sound">
+    <div class="container">
+      <div class="dive-grid reverse">
+        <div class="dive-content">
+          <span class="dive-num">2.0 Sound</span>
+          <h2 class="dive-title">Spatial Physics Over Standard Stereo</h2>
+          <p class="dive-p">The human auditing response is physical and multi-directional. Standard stereo is an architectural compromise. We engineer spatial-audio listening fields and object-based mixing arrays that treat sound as physical objects occupying spatial coordinates. Whether in custom acoustic listening galleries or live setups, sound is localized with volumetric precision.</p>
+          <ul class="dive-bullets">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Object-based Dolby Atmos & spatial multi-channel layout engineering</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Adaptive acoustic treatments and volumetric calculations for any room</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Specialized spatial soundscapes for therapeutic and performance containers</span>
+            </li>
+          </ul>
+          <button class="btn btn-outline" onclick="toggleModal(true, 'Sound')">View Acoustic Blueprints</button>
+        </div>
+        <div class="dive-visual">
+          <div class="visual-card">
+            <div class="card-meta-top">
+              <span>SYS_REF: MULTI_CH_ARRAY_7.1.4</span>
+              <span>DECIBEL_LIMIT: 94db</span>
+            </div>
+            
+            <!-- Highly detailed hand-crafted SVG graphic representing acoustic nodes -->
+            <svg class="accent-glow" width="100%" height="100%" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 240px;">
+              <!-- Listening field boundaries -->
+              <rect x="50" y="40" width="350" height="170" rx="3" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" />
+              
+              <!-- Sound wave propagation concentric lines -->
+              <path class="wave-pulse" d="M120,125 A105,105 0 0,1 330,125" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="5 5" />
+              <path class="wave-pulse" d="M150,125 A75,75 0 0,1 300,125" stroke="rgba(242,197,61,0.2)" stroke-width="1" />
+              <path class="wave-pulse" d="M185,125 A40,40 0 0,1 265,125" stroke="var(--accent)" stroke-width="1" opacity="0.4" />
+              
+              <!-- Speaker Nodes coordinates -->
+              <!-- FL Speaker -->
+              <rect x="60" y="50" width="12" height="18" rx="1" fill="var(--bg-card)" stroke="rgba(255,255,255,0.2)" />
+              <text x="75" y="62" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">L_SURR</text>
+              
+              <!-- FR Speaker -->
+              <rect x="378" y="50" width="12" height="18" rx="1" fill="var(--bg-card)" stroke="rgba(255,255,255,0.2)" />
+              <text x="340" y="62" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="8">R_SURR</text>
+              
+              <!-- Spatial Sound Elements (Objects floating in 3D coordinate space) -->
+              <circle cx="200" cy="80" r="4" fill="var(--accent)" />
+              <circle cx="200" cy="80" r="10" stroke="var(--accent)" stroke-width="0.5" opacity="0.5" />
+              <text x="165" y="74" fill="var(--accent)" font-family="var(--font-mono)" font-size="8">OBJ_A [-1.2, +4.8]</text>
+              
+              <circle cx="280" cy="150" r="4" fill="#f3f4f6" />
+              <circle cx="280" cy="150" r="10" stroke="#f3f4f6" stroke-width="0.5" opacity="0.3" />
+              <text x="288" y="160" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">OBJ_B [+2.8, -1.5]</text>
+              
+              <!-- Target alignment axis -->
+              <line x1="200" y1="80" x2="225" y2="125" stroke="rgba(242,197,61,0.3)" stroke-width="0.75" />
+              <line x1="280" y1="150" x2="225" y2="125" stroke="rgba(255,255,255,0.15)" stroke-width="0.75" />
+              
+              <!-- Listener Center -->
+              <circle cx="225" cy="125" r="5" fill="var(--bg-card)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+              <text x="215" y="142" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="8">COGNITIVE_SWEETSPOT</text>
+            </svg>
+            
+            <div class="card-meta-bottom">
+              <span>SPL_TARGET: 82db AVG</span>
+              <span>CAL_CURVE: TAILORED_NEURAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbered Deep Dive 3.0: Systems -->
+  <section class="section-dive" id="systems">
+    <div class="container">
+      <div class="dive-grid">
+        <div class="dive-content">
+          <span class="dive-num">3.0 Systems</span>
+          <h2 class="dive-title">Auxiliary Cognitive Machinery</h2>
+          <p class="dive-p">Mental storage is a fragile mechanism for dense, high-fidelity creative output. We model and deploy Brain OS — a unified framework of local AI agents, structured knowledge frameworks, systemic semantic wikis, and recurring automation. Acting as a cognitive amplifier, it handles structured categorization, cross-referencing, and retrieval at instant speed, freeing mental RAM for core creation.</p>
+          <ul class="dive-bullets">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Personal Brain OS pipelines utilizing automated model layers</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Semantic wiki architecture & decentralized memory vector stores</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2c53d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Intellectual compounding structures to systemize course curriculum</span>
+            </li>
+          </ul>
+          <button class="btn btn-outline" onclick="toggleModal(true, 'Systems')">Deploy System Blueprint</button>
+        </div>
+        <div class="dive-visual">
+          <div class="visual-card">
+            <div class="card-meta-top">
+              <span>SYS_REF: COGNITIVE_BRAIN_OS</span>
+              <span>PIPELINE_LOAD: FAST</span>
+            </div>
+            
+            <!-- Highly detailed hand-crafted SVG graphic representing Cognitive pipeline -->
+            <svg class="accent-glow" width="100%" height="100%" viewBox="0 0 450 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-height: 240px;">
+              <!-- Node grid network -->
+              <!-- Nodes -->
+              <!-- Raw context input node -->
+              <rect x="40" y="110" width="70" height="30" rx="2" fill="var(--bg-card)" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+              <text x="48" y="128" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">SENSORY_RAW</text>
+              
+              <!-- Memory fabric node (highlighted with yellow accent sparingly) -->
+              <rect x="180" y="55" width="90" height="30" rx="2" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.2" />
+              <text x="188" y="73" fill="var(--accent)" font-family="var(--font-mono)" font-size="8">VECTOR_STORE</text>
+              <circle cx="260" cy="70" r="3" fill="var(--accent)" />
+              
+              <!-- Parsing Agent node -->
+              <rect x="180" y="155" width="90" height="30" rx="2" fill="var(--bg-card)" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+              <text x="188" y="173" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">AGENT_NODE_A</text>
+              
+              <!-- System Unified output node -->
+              <rect x="340" y="110" width="70" height="30" rx="2" fill="var(--bg-card)" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+              <text x="348" y="128" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="8">BRAIN_OS_EXEC</text>
+              
+              <!-- Connecting vectors paths -->
+              <path class="wave-pulse" d="M110,125 L145,125 L145,70 L180,70" stroke="var(--accent)" stroke-width="1" opacity="0.4" />
+              <path class="wave-pulse" d="M110,125 L145,125 L145,170 L180,170" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+              
+              <path class="wave-pulse" d="M270,70 L305,70 L305,125 L340,125" stroke="var(--accent)" stroke-width="1" opacity="0.4" />
+              <path class="wave-pulse" d="M270,170 L305,170 L305,125 L340,125" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+              
+              <!-- Vector arrows descriptors -->
+              <text x="114" y="117" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7">MAP</text>
+              <text x="310" y="103" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="7">EMBED</text>
+              
+              <!-- Loop circle feedback -->
+              <path d="M225,85 L225,155" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="3 3"/>
+              
+              <!-- Small live pulsing core -->
+              <circle cx="225" cy="112" r="2" fill="var(--accent)">
+                <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite" />
+              </circle>
+            </svg>
+            
+            <div class="card-meta-bottom">
+              <span>AGENTS: LIVE (4 CORES)</span>
+              <span>MEM_SYNC_RATE: 99.8%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Pull-Quote Statement Section -->
+  <section class="statement-section" id="about">
+    <div class="container">
+      <div class="statement-container">
+        <div class="decor-quotes">“</div>
+        <blockquote class="statement-text">
+          There is a threshold where technical precision becomes indistinguishable from pure art. We operate exclusively beyond that line.
+        </blockquote>
+        <cite class="statement-author">Hamish Bamford &bull; General Philosophy</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Writing Grid -->
+  <section class="grid-section" id="intel">
+    <div class="container">
+      <div class="section-header-compact">
+        <div class="compact-header-info">
+          <span class="grid-subtitle">Recent Publications</span>
+          <h2 class="grid-title-text">Writing & Structured Notes</h2>
+        </div>
+        <p class="text-secondary font-sans" style="font-size: 0.9375rem; max-width: 380px; font-weight: 300;">Explorations in physical container geometry, mathematical acoustic Treatment, and custom cognitive operating environments.</p>
+      </div>
+      
+      <div class="grid-container">
+        <!-- Card 1 -->
+        <a href="#depth" class="grid-card">
+          <span class="grid-card-date">2026.05.15 &bull; SOMATIC</span>
+          <h4 class="grid-card-title">Acoustic Attunement in Brutalist Spaces</h4>
+          <p class="grid-card-body">A rigorous study on treating concrete structures using acoustic diffraction grids to build cohesive multi-directional acoustic sweetspots without altering architectural geometries.</p>
+          <span class="grid-card-link">Read thesis &rarr;</span>
+        </a>
+        
+        <!-- Card 2 -->
+        <a href="#sound" class="grid-card">
+          <span class="grid-card-date">2026.04.22 &bull; ACOUSTIC</span>
+          <h4 class="grid-card-title">The Somatic Node: Focus Architecture</h4>
+          <p class="grid-card-body">Outlining the physiological and sensory parameters for building physical containers that regulate autonomic tension, designed specifically for rapid cognitive processing cycles.</p>
+          <span class="grid-card-link">Read note &rarr;</span>
+        </a>
+        
+        <!-- Card 3 -->
+        <a href="#systems" class="grid-card">
+          <span class="grid-card-date">2026.03.10 &bull; COGNITIVE</span>
+          <h4 class="grid-card-title">Brain OS: Building Local-First Agents</h4>
+          <p class="grid-card-body">Architecting secure offline cognitive agents using structured folder layouts, vector search hooks, and automatic wikis designed to store and expand creative ideas indefinitely.</p>
+          <span class="grid-card-link">Read system log &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Band -->
+  <section class="cta-band" id="contact-hook">
+    <div class="container">
+      <div class="hero-container">
+        <h2>Built around one standard.</h2>
+        <p>If you recognize that high-fidelity work is a consequence of structured physical presence and sound infrastructure, let's explore cooperation.</p>
+        <div class="cta-actions">
+          <button class="btn btn-outline-accent btn-lg" onclick="toggleModal(true)">Get in touch</button>
+          <a href="#about" class="cta-secondary-link font-mono">View General Manifest &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-column Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Hamish Bamford<span class="logo-dot"></span></h3>
+          <p>A rigorous creative intersection of somatic depth, immersive audio design, and auxiliary artificial cognitive engines.</p>
+        </div>
+        
+        <div>
+          <h5 class="footer-col-title">Pillars</h5>
+          <ul class="footer-links">
+            <li><a href="#depth">Depth (Somatic)</a></li>
+            <li><a href="#sound">Sound (Acoustic)</a></li>
+            <li><a href="#systems">Systems (Cognitive)</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="footer-col-title">Framework</h5>
+          <ul class="footer-links">
+            <li><a href="#about">Philosophy</a></li>
+            <li><a href="#intel">Writing & Notes</a></li>
+            <li><a href="#hero">General Chassis</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="footer-col-title">Connect</h5>
+          <ul class="footer-links">
+            <li><a href="#" onclick="toggleModal(true); return false;">Inquire Dialogue</a></li>
+            <li><a href="mailto:hamishbamford@gmail.com">Direct Email Link</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>&copy; 2026 Hamish Bamford &bull; All creative assets held under extreme standard.</div>
+        <div class="footer-bottom-links">
+          <a href="#" onclick="alert('Creative standard requires no additional cookie storage.'); return false;">Cookies</a>
+          <a href="#" onclick="alert('All client information is secure under standard container.'); return false;">Privacy Core</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div class="modal-overlay" id="contactModal" onclick="handleOutsideClick(event)">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h4 class="modal-title">Initiate Dialogue <span class="logo-dot"></span></h4>
+        <button class="modal-close-btn" onclick="toggleModal(false)" aria-label="Close dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body-wrapper">
+        <div class="modal-sidebar">
+          <span class="modal-sidebar-title">Direct Connection</span>
+          <p class="text-secondary" style="margin-bottom: 1.5rem; line-height: 1.5;">Your request will dispatch directly into Hamish's high-fidelity processing pipeline.</p>
+          
+          <div class="contact-spec-item">
+            <span class="contact-spec-label">Timezone</span>
+            <span class="contact-spec-val font-mono">GMT / BST (London)</span>
+          </div>
+
+          <div class="contact-spec-item">
+            <span class="contact-spec-label">Current Status</span>
+            <span class="contact-spec-val font-mono" style="color: var(--accent);">Selective Containers</span>
+          </div>
+          
+          <div class="copy-email-box" onclick="copyAddress()" title="Click to copy email address">
+            <span>hamishbamford@gmail.com</span>
+            <div class="copy-btn-inner">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>COPY</span>
+            </div>
+          </div>
+        </div>
+        
+        <form class="modal-form" id="dialogueForm" onsubmit="submitForm(event)">
+          <div class="form-group">
+            <label class="form-label">Identifier (Your Name)</label>
+            <input type="text" class="form-input" id="clientName" required placeholder="John Doe">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Contact Endpoint (Your Email)</label>
+            <input type="email" class="form-input" id="clientEmail" required placeholder="name@example.com">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Focused Area</label>
+            <select class="form-input" id="clientSubject" style="appearance: none; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22><path d=%22M0,3 L5,8 L10,3%22 stroke=%22%239ca3af%22 stroke-width=%221%22 fill=%22none%22/></svg>'); background-repeat: no-repeat; background-position: right 1rem center;">
+              <option value="General Integration">General Cooperation</option>
+              <option value="Depth somatic modeling">Depth — Somatic Containers</option>
+              <option value="Sound spatial audio">Sound — Spatial Engineering</option>
+              <option value="Systems Brain OS">Systems — Auxiliary Machinery</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Brief Inquiry (Sparse & Confident)</label>
+            <textarea class="form-textarea" id="clientMessage" required placeholder="Outline the constraints and standards of your container..."></textarea>
+          </div>
+          
+          <div>
+            <button type="submit" class="btn btn-outline-accent" style="width: 100%;">Dispatch Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copied Toast Confirmation -->
+  <div class="toast" id="copyToast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span>Address copied safely.</span>
+  </div>
+
+  <!-- Interactive JavaScript logic -->
+  <script>
+    // Elements references
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const contactModal = document.getElementById('contactModal');
+    const copyToast = document.getElementById('copyToast');
+    const dialogueForm = document.getElementById('dialogueForm');
+    const clientSubject = document.getElementById('clientSubject');
+
+    // Fixed Nav on Scroll
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile Hamburger Toggle
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Close mobile nav when clicking a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuBtn.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Modal Control
+    function toggleModal(open, subjectSelection = '') {
+      if (open) {
+        if (subjectSelection) {
+          // Auto select option if coming from deep dive button
+          for (let i = 0; i < clientSubject.options.length; i++) {
+            if (clientSubject.options[i].text.includes(subjectSelection)) {
+              clientSubject.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        contactModal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // block viewport scroll when modal opens
+      } else {
+        contactModal.classList.remove('active');
+        document.body.style.overflow = 'auto'; // release viewport scroll
+      }
+    }
+
+    function handleOutsideClick(event) {
+      if (event.target === contactModal) {
+        toggleModal(false);
+      }
+    }
+
+    // Copy to clipboard Action
+    function copyAddress() {
+      const emailText = 'hamishbamford@gmail.com';
+      navigator.clipboard.writeText(emailText).then(() => {
+        // Show elegant custom toast
+        copyToast.classList.add('active');
+        setTimeout(() => {
+          copyToast.classList.remove('active');
+        }, 2200);
+      }).catch(err => {
+        console.error('Copy pipeline failed: ', err);
+      });
+    }
+
+    // Modal Form Dispatch Simulation
+    function submitForm(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('clientName').value;
+      const email = document.getElementById('clientEmail').value;
+      const subj = clientSubject.value;
+      const msg = document.getElementById('clientMessage').value;
+
+      // Provide responsive success feedback
+      alert(`Message dispatched successfully, ${name}.\nYour parameters [Type: ${subj}] are securely cached.\nHamish will attune feedback in short bounds.`);
+      
+      // Clear and close
+      dialogueForm.reset();
+      toggleModal(false);
+    }
+
+    // Sticky Active Section indicator highlights tracking
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navItems = document.querySelectorAll('.nav-link:not(.btn)');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        
+        // Offset scroll calculation roughly middle of window
+        if (window.scrollY >= (sectionTop - 150)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        const href = item.getAttribute('href');
+        
+        // Handle matching hooks securely
+        if (href === '#' + current || (current === 'contact-hook' && href === '#contact-hook')) {
+          item.classList.add('active');
+        } else if (current === 'intel' && href === '#systems') {
+          // Group Publications under systems/framework context highlighting
+          document.querySelector('a[href="#systems"]').classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
